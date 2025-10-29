@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>熊貓外送費用計算器</title>
+  <style>
+    body {
+      font-family: "Noto Sans TC", sans-serif;
+      margin: 20px;
+      background: #fff;
+      color: #333;
+      text-align: center;
+    }
+    h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .container {
+      max-width: 320px;
+      margin: auto;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background: #fafafa;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      font-size: 14px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .info {
+      font-size: 16px;
+      color: #ffffff;
+      background: #ff4081;
+      margin-top: 12px;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #007bff;
+    }
+    .detail {
+      font-size: 13px;
+      color: #555;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🐼 熊貓外送費用計算器</h2>
+
+    <label>取餐距離（公里）</label>
+    <input type="number" id="pickup" value="2.5" step="0.1" min="0">
+
+    <label>送餐距離（公里）</label>
+    <input type="number" id="delivery" value="2.5" step="0.1" min="0">
+
+    <label>倍率</label>
+    <input type="number" id="multiplier" value="1" step="0.1" min="0">
+
+    <div class="info" id="sameStoreInfo">同店夾單金額：30.00 元</div>
+
+    <div class="result" id="total">總費用：30.00 元</div>
+    <div class="detail" id="detail"></div>
+  </div>
+
+  <script>
+    const pickup = document.getElementById('pickup');
+    const delivery = document.getElementById('delivery');
+    const multiplier = document.getElementById('multiplier');
+    const total = document.getElementById('total');
+    const detail = document.getElementById('detail');
+    const sameStoreInfo = document.getElementById('sameStoreInfo');
+
+    function calc() {
+      const multi = parseFloat(multiplier.value || 1);
+
+      // 計算基本費
+      const base = 30 * multi;
+      // 計算同店夾單（不低於30）
+      const sameStoreBase = Math.max(30, base - 10 * multi);
+      sameStoreInfo.textContent = `同店夾單金額：${sameStoreBase.toFixed(2)} 元`;
+
+      const pickupExtra = Math.max(0, pickup.value - 2.5) * 15;
+      const deliveryExtra = Math.max(0, delivery.value - 2.5) * 15;
+      const sum = base + pickupExtra + deliveryExtra;
+
+      total.textContent = `總費用：${sum.toFixed(2)} 元`;
+      detail.textContent =
+        `(基本費 ${base.toFixed(2)} + 取餐加收 ${pickupExtra.toFixed(2)} + 送餐加收 ${deliveryExtra.toFixed(2)})`;
+    }
+
+    [pickup, delivery, multiplier].forEach(e => e.addEventListener('input', calc));
+    calc(); // 初始載入時計算
+  </script>
+</body>
+</html>
